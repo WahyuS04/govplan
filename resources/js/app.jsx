@@ -1,0 +1,37 @@
+import './bootstrap';
+import '../css/app.css';
+
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { createInertiaApp } from '@inertiajs/react';
+import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
+
+const appName = import.meta.env.VITE_APP_NAME || 'GovPlan';
+
+createInertiaApp({
+    title: (title) => `${title} — ${appName}`,
+
+    resolve: (name) =>
+        resolvePageComponent(
+            `./Pages/${name}.jsx`,
+            import.meta.glob('./Pages/**/*.jsx')
+        ),
+
+    setup({ el, App, props }) {
+        if (!el) {
+            throw new Error('Inertia root element not found. Ensure @inertia is present in your Blade template.');
+        }
+
+        const root = createRoot(el);
+
+        root.render(
+            <React.StrictMode>
+                <App {...props} />
+            </React.StrictMode>
+        );
+    },
+
+    progress: {
+        color: '#C8A951',
+    },
+});
